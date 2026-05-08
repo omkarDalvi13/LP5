@@ -1,0 +1,39 @@
+Server SIDE 
+ 
+ 
+import java.rmi.*; 
+ 
+public class Server { 
+    public static void main(String[] args) { 
+        try { 
+            MyRemoteImpl obj = new MyRemoteImpl(); 
+ 
+            Naming.rebind("rmi://localhost/MyService", obj); 
+ 
+            System.out.println("RMI Server is running..."); 
+ 
+        } catch (Exception e) { 
+            e.printStackTrace(); 
+        } 
+    } 
+} 
+ 
+ 
+CLIENT SIDE 
+ 
+ 
+import java.rmi.*; 
+ 
+public class Client { 
+    public static void main(String[] args) { 
+        try { 
+            MyRemote stub = (MyRemote) Naming.lookup("rmi://localhost/MySer> 
+ 
+            String response = stub.sayHello(); 
+            System.out.println("Server says: " + response); 
+ 
+        } catch (Exception e) { 
+            e.printStackTrace(); 
+        } 
+    } 
+} 

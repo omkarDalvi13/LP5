@@ -1,0 +1,100 @@
+Server Side 
+ 
+import java.io.*; 
+import java.net.*; 
+import java.util.*; 
+ 
+public class GameServer { 
+ 
+    static int number = new Random().nextInt(100) + 1; 
+    static boolean gameWon = false; 
+ 
+    public static void main(String[] args) throws Exception { 
+ 
+        ServerSocket serverSocket = new ServerSocket(5000); 
+        System.out.println("Game Server Started..."); 
+ 
+        while (true) { 
+            Socket socket = serverSocket.accept(); 
+            new ClientHandler(socket).start(); 
+        } 
+    } 
+ 
+    static class ClientHandler extends Thread { 
+        Socket socket; 
+ 
+        ClientHandler(Socket socket) { 
+            this.socket = socket; 
+        } 
+ 
+        public void run() { 
+            try { 
+                BufferedReader in = new BufferedReader(new 
+InputStreamReader(socket.getInputStream())); 
+                PrintWriter out = new PrintWriter(socket.getOutputStream(), true); 
+ 
+                out.println("Welcome! Guess number between 1-100"); 
+ 
+                while (!gameWon) { 
+                    int guess = Integer.parseInt(in.readLine()); 
+ 
+                    if (guess == number) { 
+                        out.println("Correct! You Win!"); 
+                        System.out.println("Game Won!"); 
+                        gameWon = true; 
+                    } else if (guess < number) { 
+                        out.println("Too Low"); 
+                    } else { 
+                        out.println("Too High"); 
+                    } 
+                } 
+ 
+                socket.close(); 
+ 
+            } catch (Exception e) { 
+                e.printStackTrace(); 
+            } 
+        } 
+    } 
+} 
+ 
+ 
+ 
+Client Side 
+ 
+import java.util.*; 
+ 
+public class GameClient { 
+ 
+    public static void main(String[] args) { 
+        try { 
+            Socket socket = new Socket("localhost", 5000); 
+ 
+            BufferedReader in = new BufferedReader(new 
+InputStreamReader(socket.getInputStream())); 
+            PrintWriter out = new PrintWriter(socket.getOutputStream(), true); 
+            Scanner sc = new Scanner(System.in); 
+ 
+            System.out.println(in.readLine()); 
+ 
+            while (true) { 
+                System.out.print("Enter your guess: "); 
+                int guess = sc.nextInt(); 
+ 
+                out.println(guess); 
+ 
+                String response = in.readLine(); 
+                System.out.println(response); 
+ 
+                if (response.contains("Win")) { 
+                    break; 
+                } 
+            } 
+ 
+            socket.close(); 
+ 
+        } catch (Exception e) { 
+e.printStackTrace(); 
+} 
+} 
+} 

@@ -1,0 +1,36 @@
+#include <stdio.h> 
+ 
+int main(int argc, char* argv[]) { 
+    int rank, size; 
+    int N = 8; // total elements 
+    int data[8] = {1,2,3,4,5,6,7,8}; 
+    int local_sum = 0, total_sum = 0; 
+ 
+    MPI_Init(&argc, &argv); 
+ 
+    MPI_Comm_rank(MPI_COMM_WORLD, &rank); // process ID 
+    MPI_Comm_size(MPI_COMM_WORLD, &size); // total processes 
+ 
+    int elements_per_proc = N / size; 
+ 
+    int start = rank * elements_per_proc; 
+    int end = start + elements_per_proc; 
+ 
+    // Calculate local sum 
+    for(int i = start; i < end; i++) { 
+        local_sum += data[i]; 
+    } 
+ 
+    printf("Process %d calculated local sum = %d\n", rank, local_sum); 
+ 
+    // Collect all sums to root (rank 0) 
+    MPI_Reduce(&local_sum, &total_sum, 1, MPI_INT, MPI_SUM, 0, MPI_COMM_WOR> 
+ 
+    // Final result 
+    if(rank == 0) { 
+        printf("Total Sum = %d\n", total_sum); 
+    } 
+ 
+    MPI_Finalize(); 
+    return 0; 
+}

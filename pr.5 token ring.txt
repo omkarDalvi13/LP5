@@ -1,0 +1,43 @@
+import java.util.*; 
+ 
+public class TokenRing { 
+ 
+    public static void main(String[] args) { 
+ 
+        Scanner sc = new Scanner(System.in); 
+ 
+        System.out.print("Enter number of processes: "); 
+        int n = sc.nextInt(); 
+ 
+        System.out.print("Enter process holding token initially (0 to " + (n - 1) + "): "); 
+        int token = sc.nextInt(); 
+ 
+        int choice; 
+ 
+        do { 
+            System.out.print("\nEnter process requesting critical section: "); 
+            int req = sc.nextInt(); 
+ 
+            System.out.println("\nToken passing:"); 
+ 
+            while (token != req) { 
+                System.out.println("Token passed from process " + token + " to process " + 
+((token + 1) % n)); 
+                token = (token + 1) % n; 
+            } 
+ 
+            // Critical Section 
+            System.out.println("\nProcess " + req + " enters Critical Section"); 
+            System.out.println("Process " + req + " exits Critical Section"); 
+ 
+            // Pass token to next process 
+            token = (token + 1) % n; 
+ 
+            System.out.print("\nDo you want to continue? (1/0): "); 
+            choice = sc.nextInt(); 
+ 
+        } while (choice == 1); 
+ 
+        sc.close(); 
+    } 
+} 

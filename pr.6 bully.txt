@@ -1,0 +1,70 @@
+import java.util.*; 
+ 
+public class Election { 
+ 
+    static void bully(int n, int[] processes, int failed) { 
+        System.out.println("\n--- Bully Algorithm ---"); 
+ 
+        System.out.println("Process " + failed + " failed!"); 
+ 
+        int max = -1; 
+ 
+        for (int i = 0; i < n; i++) { 
+            if (processes[i] != failed) { 
+                if (processes[i] > max) { 
+                    max = processes[i]; 
+                } 
+            } 
+        } 
+ 
+        System.out.println("New Leader elected: Process " + max); 
+    } 
+ 
+    static void ring(int n, int[] processes, int start) { 
+        System.out.println("\n--- Ring Algorithm ---"); 
+ 
+        List<Integer> active = new ArrayList<>(); 
+ 
+        for (int i = 0; i < n; i++) { 
+            active.add(processes[i]); 
+        } 
+ 
+        System.out.println("Election message passing:"); 
+ 
+        for (int i = start; i < n; i++) { 
+            System.out.print(processes[i] + " -> "); 
+        } 
+ for (int i = 0; i < start; i++) { 
+            System.out.print(processes[i] + " -> "); 
+        } 
+ 
+        int leader = Collections.max(active); 
+ 
+        System.out.println("\nLeader elected: Process " + leader); 
+    } 
+ 
+    public static void main(String[] args) { 
+ 
+        Scanner sc = new Scanner(System.in); 
+ 
+        System.out.print("Enter number of processes: "); 
+        int n = sc.nextInt(); 
+ 
+        int[] processes = new int[n]; 
+ 
+        System.out.println("Enter process IDs:"); 
+        for (int i = 0; i < n; i++) { 
+            processes[i] = sc.nextInt(); 
+        } 
+ 
+        System.out.print("Enter failed process ID: "); 
+        int failed = sc.nextInt(); 
+ 
+        bully(n, processes, failed); 
+ 
+        System.out.print("\nEnter starting process for Ring: "); 
+        int start = sc.nextInt(); 
+ 
+        ring(n, processes, start); 
+ 
+        sc.close(); 
